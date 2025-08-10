@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+tensorflow
+numpy<2
+pandas
+scikit-learn
+python-multipart
+tf-keras
+git+https://github.com/serengil/deepface.git
