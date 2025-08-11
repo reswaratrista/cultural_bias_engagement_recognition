@@ -22,9 +22,10 @@ cd API
 It is recommended to use a virtual environment:
 
 ```bash
-python3 -m venv venv
-source venv/bin/activate
+conda create -n tugas-akhir python=3.11
+conda activate tugas-akhir
 pip install -r requirements.txt
+pip install deepface
 ```
 
 ### 3. Install OpenFace
@@ -40,6 +41,14 @@ brew install opencv cmake boost dlib openblas
 Clone the repository outside of this project's directory (e.g., in a parent `Code/` folder).
 ```bash
 git clone https://github.com/TadasBaltrusaitis/OpenFace.git
+```
+
+Add this first to your shell (`.zshrc`):
+```
+export OpenBLAS_HOME=/opt/homebrew/opt/openblas
+```
+
+```
 cd OpenFace
 mkdir build && cd build
 cmake -D CMAKE_BUILD_TYPE=RELEASE ..
@@ -64,7 +73,7 @@ OPENFACE_PATH = "/path/to/your/OpenFace"
 From the `API` directory, start the server:
 
 ```bash
-uvicorn main:app --reload
+python -m uvicorn main:app --reload
 ```
 The API will be available at `http://127.0.0.1:8000`.
 

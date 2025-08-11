@@ -35,11 +35,11 @@ app = FastAPI()
 
 # --- Load Models ---
 model_dipseer = tf.keras.models.load_model(
-    "models/DIPSEER_ConvBiLSTM_weight.keras",
+    "./models/DIPSEER_ConvBiLSTM_weight.keras",
     custom_objects={"AttentionLayer": AttentionLayer},
 )
 model_daisee = tf.keras.models.load_model(
-    "models/DaiSEE_ConvLSTM_weight.keras",
+    "./models/DaiSEE_ConvLSTM_weight.keras",
     custom_objects={"AttentionLayer": AttentionLayer},
 )
 ensemble_model = create_ensemble_model(model_dipseer, model_daisee)
@@ -47,7 +47,7 @@ ensemble_model = create_ensemble_model(model_dipseer, model_daisee)
 scaler = MinMaxScaler()
 
 # --- Configuration for OpenFace (YOU MUST CONFIGURE THIS) ---
-OPENFACE_PATH = "/Users/anca/Code/thesis-tata/OpenFace"
+OPENFACE_PATH = "/Users/trista/cultural_bias_engagement_recognition/OpenFace"
 
 
 @app.get("/")
@@ -171,7 +171,7 @@ async def predict_image(file: UploadFile = File(...)):
         expected_features_count = 709
         try:
             sample_df = pd.read_csv(
-                "/Users/anca/Code/thesis-tata/API/dipseer-features/dipseer_features_v02/dipseer_group_1_features_v02/subject_01.csv",
+                "./dipseer-features/dipseer_features_v02/dipseer_group_1_features_v02/subject_01.csv",
                 nrows=1,
             )
             exclude_cols_from_sample = [
@@ -333,7 +333,7 @@ async def predict_video(file: UploadFile = File(...)):
         # Align columns with the expected 709 features
         try:
             sample_df = pd.read_csv(
-                "/Users/anca/Code/thesis-tata/API/dipseer-features/dipseer_features_v02/dipseer_group_1_features_v02/subject_01.csv",
+                "./dipseer-features/dipseer_features_v02/dipseer_group_1_features_v02/subject_01.csv",
                 nrows=1,
             )
             exclude_cols_from_sample = [
@@ -401,6 +401,9 @@ async def predict_video(file: UploadFile = File(...)):
 
 @app.post("/predict_video_ensemble/")
 async def predict_video_ensemble(file: UploadFile = File(...)):
+    if not file.filename:
+        raise HTTPException(status_code=400, detail="No file uploaded or filename missing.")
+
     with tempfile.TemporaryDirectory() as tmpdir:
         video_path = os.path.join(tmpdir, file.filename)
         contents = await file.read()
@@ -486,7 +489,7 @@ async def predict_video_ensemble(file: UploadFile = File(...)):
         # 3. Prepare data for both models (709 features)
         try:
             sample_df = pd.read_csv(
-                "/Users/anca/Code/thesis-tata/API/dipseer-features/dipseer_features_v02/dipseer_group_1_features_v02/subject_01.csv",
+                "./dipseer-features/dipseer_features_v02/dipseer_group_1_features_v02/subject_01.csv",
                 nrows=1,
             )
             exclude_cols = [

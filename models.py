@@ -54,7 +54,12 @@ def create_ensemble_model(model_a, model_b, num_classes=3, trainable=False):
     ensemble_input_b = Input(shape=model_b.input_shape[1:])
 
     output_a = model_a(ensemble_input_a)
+    if isinstance(output_a, list):
+        output_a = output_a[0]
+
     output_b = model_b(ensemble_input_b)
+    if isinstance(output_b, list):
+        output_b = output_b[0]
 
     # Concatenate the outputs of the two models
     concatenated_outputs = concatenate([output_a, output_b])
